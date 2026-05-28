@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aydana Date Teklifi 💌</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f5f4f0;min-height:100vh;padding:0}
+.hero{background:#fff;border-bottom:1px solid #eee;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#FBEAF0;border:1px solid #ED93B1;color:#993556;font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:0.5px}
+.hero h1{font-size:26px;font-weight:700;color:#1a1a1a;margin-bottom:8px;line-height:1.25}
+.hero h1 span{color:#D4537E}
+.hero p{font-size:14px;color:#666;line-height:1.6;max-width:400px;margin:0 auto}
+.fh{position:absolute;font-size:18px;animation:floatUp 4s infinite;opacity:0;pointer-events:none}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(0.8)}20%{opacity:0.7}80%{opacity:0.2}100%{opacity:0;transform:translateY(-110px) scale(1.1)}}
+.body{padding:1.5rem;max-width:700px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:#eee}
+.ideas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1.75rem}
+.idea-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:1.1rem 1rem;cursor:pointer;transition:transform 0.18s,border-color 0.18s,background 0.18s;position:relative;text-align:left}
+.idea-card:hover{transform:translateY(-3px);border-color:#ccc}
+.idea-card.selected{border:2px solid #D4537E;background:#FBEAF0}
+.idea-card .badge{position:absolute;top:10px;right:10px;background:#D4537E;color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;opacity:0;transition:opacity 0.2s}
+.idea-card.selected .badge{opacity:1}
+.idea-card .ic-emoji{font-size:28px;margin-bottom:10px;display:block}
+.idea-card .ic-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:5px}
+.idea-card .ic-desc{font-size:11.5px;color:#666;line-height:1.55}
+.idea-card .ic-tag{font-size:11px;color:#D4537E;margin-top:6px;font-weight:500;opacity:0;transition:opacity 0.2s}
+.idea-card.selected .ic-title{color:#993556}
+.idea-card.selected .ic-tag{opacity:1}
+.idea-card.special{border:1px solid #ED93B1;background:linear-gradient(135deg,#FBEAF0 0%,#EEEDFE 100%)}
+.idea-card.special:hover{border-color:#D4537E}
+.idea-card.special.selected{border:2px solid #993556;background:linear-gradient(135deg,#F4C0D1 0%,#CECBF6 100%)}
+.idea-card.special .ic-title{color:#993556}
+.idea-card.special .ic-desc{color:#534AB7}
+.idea-card.special .badge{background:#993556}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.75rem}
+.t-btn{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 4px;cursor:pointer;text-align:center;transition:all 0.15s;color:#1a1a1a;font-size:13px;font-weight:500}
+.t-btn:hover{border-color:#ccc;transform:translateY(-1px)}
+.t-btn.selected{border:2px solid #D4537E;background:#FBEAF0;color:#993556}
+.t-btn .sub{display:block;font-size:9px;color:#aaa;margin-top:2px}
+.t-btn.selected .sub{color:#D4537E}
+.gen-btn{width:100%;padding:14px;background:#D4537E;border:none;border-radius:12px;font-size:15px;font-weight:600;color:#fff;cursor:pointer;transition:all 0.2s;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.gen-btn:hover{background:#993556;transform:translateY(-1px)}
+.gen-btn:disabled{background:#eee;color:#aaa;cursor:not-allowed;transform:none}
+.gen-btn:active{transform:scale(0.98)}
+.result-wrap{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;display:none;animation:slideIn 0.35s cubic-bezier(.25,.8,.25,1);margin-bottom:1rem}
+.result-wrap.show{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-header{background:#FBEAF0;border-bottom:1px solid #ED93B1;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.result-header .dot{width:8px;height:8px;border-radius:50%;background:#D4537E;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.result-header span{font-size:12px;font-weight:600;color:#993556;letter-spacing:0.5px}
+.result-msg{padding:1.25rem;font-size:14px;color:#1a1a1a;line-height:1.9;white-space:pre-wrap}
+.result-actions{padding:0 1rem 1rem;display:flex;gap:8px}
+.r-btn{flex:1;padding:10px 8px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #ddd;background:#f5f5f5;color:#666;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.r-btn:hover{background:#fff;color:#1a1a1a;border-color:#aaa}
+.r-btn.wa{background:#FBEAF0;border-color:#ED93B1;color:#993556}
+.r-btn.wa:hover{background:#F4C0D1}
+.hint{font-size:12px;color:#bbb;text-align:center;margin-top:4px}
+.conf-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:999}
+.conf{position:absolute;border-radius:2px;animation:confFall linear forwards}
+@keyframes confFall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="conf-wrap" id="confWrap"></div>
+<div class="hero">
+  <div id="floatWrap" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden"></div>
+  <div class="hero-badge">✨ xüsusi missiyan var</div>
+  <h1>Aydana <span>date teklifi</span> 💌</h1>
+  <p>Date ideyasını seç, vaxtı seç — romantik mesaj özü yazılır.</p>
+</div>
+
+<div class="body">
+  <div class="section-label">date ideyası seç</div>
+  <div class="ideas-grid">
+    <div class="idea-card special" data-id="sen">
+      <span class="badge">✓ seçildi</span>
+      <span class="ic-emoji">🌟</span>
+      <div class="ic-title">Sən olsan bəsdir date</div>
+      <div class="ic-desc">Hara getdiyimiz fərq etmir. Plan yoxdur, yer yoxdur — yalnız sən varsan.</div>
+      <div class="ic-tag">💜 ən xüsusi seçim</div>
+    </div>
+    <div class="idea-card" data-id="ay">
+      <span class="badge">✓ seçildi</span>
+      <span class="ic-emoji">🌙</span>
+      <div class="ic-title">Gecə gəzintisi date</div>
+      <div class="ic-desc">Şəhərin işıqları, soyuq hava, isti çay. Ən yaxşı planlar plansız başlayır.</div>
+      <div class="ic-tag">✨ ən romantik</div>
+    </div>
+    <div class="idea-card" data-id="lahmacun">
+      <span class="badge">✓ seçildi</span>
+      <span class="ic-emoji">🫓</span>
+      <div class="ic-title">Lahmacun date</div>
+      <div class="ic-desc">Limon sıxmaq üçün bəhanə. Kimin daha sürətli yeyəcəyi müsabiqəsi — uduzan növbəti dəfə ödəyir.</div>
+      <div class="ic-tag">😄 çox gülməli</div>
+    </div>
+    <div class="idea-card" data-id="bazar">
+      <span class="badge">✓ seçildi</span>
+      <span class="ic-emoji">🛒</span>
+      <div class="ic-title">Bazar yarışı date</div>
+      <div class="ic-desc">5 manata ən maraqlı şeyi tapan qazanır. Uduzan qarşı tərəfin seçimini yeməlidir.</div>
+      <div class="ic-tag">🏆 əyləncəli</div>
+    </div>
+    <div class="idea-card" data-id="kitab">
+      <span class="badge">✓ seçildi</span>
+      <span class="ic-emoji">☕</span>
+      <div class="ic-title">Kitab + qəhvə date</div>
+      <div class="ic-desc">Hər biri kitab seçir, bir səhifə oxuyur — digəri hansı kitab olduğunu tapmalıdır.</div>
+      <div class="ic-tag">📖 romantik + ağıllı</div>
+    </div>
+  </div>
+
+  <div class="section-label">vaxt seç</div>
+  <div class="time-grid">
+    <div class="t-btn" data-time="12:00">12:00<span class="sub">günorta</span></div>
+    <div class="t-btn" data-time="13:00">13:00<span class="sub">günorta</span></div>
+    <div class="t-btn" data-time="14:00">14:00<span class="sub">gün ortası</span></div>
+    <div class="t-btn" data-time="16:00">16:00<span class="sub">axşamüstü</span></div>
+    <div class="t-btn" data-time="17:00">17:00<span class="sub">axşamüstü</span></div>
+    <div class="t-btn" data-time="18:00">18:00<span class="sub">axşam</span></div>
+    <div class="t-btn" data-time="19:00">19:00<span class="sub">axşam</span></div>
+    <div class="t-btn" data-time="20:00">20:00<span class="sub">gecə</span></div>
+  </div>
+
+  <button class="gen-btn" id="genBtn" disabled>✨ Mesajı hazırla</button>
+
+  <div class="result-wrap" id="resultWrap">
+    <div class="result-header">
+      <div class="dot"></div>
+      <span>AYDANA GÖNDƏR</span>
+    </div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="result-actions">
+      <button class="r-btn" id="copyBtn">📋 Kopyala</button>
+      <button class="r-btn wa" id="waBtn">💬 WhatsApp</button>
+    </div>
+  </div>
+  <p class="hint" id="hint">Hər iki seçim tamamlansın ki, mesaj hazır olsun</p>
+</div>
+
+<script>
+const msgs = {
+  sen: t => `Aydan, saat ${t}-də boşsansa bir şey soruşmaq istəyirdim.\n\nPlan yoxdur, xüsusi bir yer düşünmədim. Sadəcə sən olsan bəsdir — hara getsək, nə etsək fərq etmir.\n\nGəlirsən?`,
+  ay:  t => `Aydan, saat ${t}-də şəhəri gəzmək istəyərsən?\n\nXüsusi bir plan yoxdur — sadəcə piyada gedirik, isti bir şey içirik, işıqları seyr edirik. Telefonlar cibdə qalır, yalnız söhbət var.\n\nƏn yaxşı axşamlar belə başlayır. Gəlirsən?`,
+  lahmacun: t => `Aydan, saat ${t}-də ciddi bir müsabiqəyə dəvət var.\n\nQayda sadədir: lahmacun yeyirik — kimin limonunu daha gözəl sıxdığı müzakirə edilir, kimin daha sürətli yediyi rəsmi qeydə alınır. Uduzan növbəti dəfə ödəyir.\n\nBu təklifi rədd etsən, limonlar boşuna itirilmiş olar. 🫓\n\nGəlirsən?`,
+  bazar: t => `Aydan, saat ${t}-də yarışa hazırsansa bir plan var.\n\nQayda: hər birimizin 5 manatı var, ən maraqlı şeyi tapan qazanır. Nə seçdiyimiz axıra qədər gizli — qurtaranda göstəririk.\n\nUduzan qarşı tərəfin seçimini yeməlidir. Hər şey öz riskindədir. 🛒\n\nGəlirsən?`,
+  kitab: t => `Aydan, saat ${t}-də qəribə, amma maraqlı bir şey etmək istəyərsən?\n\nKitab mağazasına gedirik. Hər biri bir kitab seçir, bir səhifəni oxuyur — digəri hansı kitab olduğunu tapmağa çalışır. Sonra qəhvə içirik, uduzan hekayə danışır.\n\nQəribədir, bilirəm. Amma qəribə şeylər yadda qalır. ☕\n\nGəlirsən?`
+};
+
+let sel = null, time = null;
+
+document.querySelectorAll('.idea-card').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.idea-card').forEach(x => x.classList.remove('selected'));
+    c.classList.add('selected');
+    sel = c.dataset.id;
+    check();
+  });
+});
+document.querySelectorAll('.t-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.t-btn').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    time = b.dataset.time;
+    check();
+  });
+});
+function check() {
+  document.getElementById('genBtn').disabled = !(sel && time);
+  if (sel && time) document.getElementById('hint').style.opacity = '0.3';
+}
+document.getElementById('genBtn').addEventListener('click', () => {
+  const msg = msgs[sel](time);
+  document.getElementById('resultMsg').textContent = msg;
+  const rw = document.getElementById('resultWrap');
+  rw.classList.add('show');
+  rw.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('waBtn').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(msg));
+  launchConfetti();
+});
+document.getElementById('copyBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('resultMsg').textContent).then(() => {
+    const b = document.getElementById('copyBtn');
+    b.textContent = '✅ Kopyalandı!';
+    setTimeout(() => { b.textContent = '📋 Kopyala'; }, 2500);
+  });
+});
+function launchConfetti() {
+  const wrap = document.getElementById('confWrap');
+  wrap.innerHTML = '';
+  const colors = ['#D4537E','#ED93B1','#7F77DD','#AFA9EC','#F4C0D1','#993556','#fbbf24','#5DCAA5'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    const size = 5 + Math.random() * 9;
+    c.style.cssText = `width:${size}px;height:${size*0.55}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;top:-10px;animation-duration:${1.3+Math.random()*1.6}s;animation-delay:${Math.random()*0.7}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    wrap.appendChild(c);
+  }
+  setTimeout(() => wrap.innerHTML = '', 3500);
+}
+(function initFloats() {
+  const wrap = document.getElementById('floatWrap');
+  const emojis = ['💗','💕','✨','🌸','💫','🌟'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'fh';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = (40 + Math.random() * 55) + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (3 + Math.random() * 3) + 's';
+    s.style.fontSize = (13 + Math.random() * 12) + 'px';
+    wrap.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
